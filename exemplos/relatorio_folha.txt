@@ -1,0 +1,14 @@
+RELATORIO CONSOLIDADO - FOLHA DE SALARIOS
+
+MAT.     | NOME                 | BASE       | BENEF.     | DESC.      | LIQUIDO   
+--------------------------------------------------------------------------------
+1001     | Thiago Almeida       |   15000.00 |    2450.00 |    7000.00 |   10450.00
+1002     | Ana Maria            |   12000.00 |    2250.00 |    5310.00 |    8940.00
+1003     | Rafael Diego         |    5000.00 |    1500.00 |    1220.00 |    5280.00
+--------------------------------------------------------------------------------
+Total funcionarios: 3
+Total salario-base: R$ 32000.00
+Total beneficios:   R$ 6200.00 (inclui vale de R$ 450.00/func.)
+Total descontos:    R$ 13530.00 (inclui INSS 8% e IRRF 15% > 3000)
+Total folha liq.:   R$ 24670.00
+Media salarial:     R$ 8223.33

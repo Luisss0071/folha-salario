@@ -1,0 +1,68 @@
+1
+1001
+Ana Souza
+Analista
+TI
+5200.50
+300
+100
+Contrato desde 2024
+1
+1002
+Bruno Lima
+Auxiliar
+RH
+2100
+0
+0
+
+1
+1003
+Carla Dias
+Gerente
+TI
+9800
+1200
+0
+Chefia da equipe de suporte
+1
+1004
+Diego Alves
+Tecnico
+TI
+abc
+-10
+2500,50
+2500.50
+0
+0
+
+1
+1001
+abc
+2
+3
+1
+1001
+3
+2
+souza
+4
+1002
+Bruno Lima Santos
+Auxiliar
+RH
+2300
+100
+0
+Observacao atualizada
+6
+2
+9
+7
+1002
+5
+1003
+8
+9
+0
