@@ -1,32 +1,32 @@
-# Gerenciador de Folha de Salarios (Projeto AV3)
+# Gerenciador de Folha de Salários (Projeto AV3)
 
-Projeto final da disciplina Logica de Programacao II, curso de Engenharia de Software.
+Projeto final da disciplina Lógica de Programação II, curso de Engenharia de Software.
 
-## Integrantes e contribuicao
+## Integrantes e contribuição
 
-| Integrante | Contribuicao |
+| Integrante | Contribuição |
 |---|---|
-| Andre Gomes Costa | Modelagem da estrutura de dados (`Funcionario`), regra de negocio (INSS, IRRF e salario liquido) e validacoes de entrada. |
-| Andre Gustavo Santos Pinho | Gerenciamento dinamico de memoria (`calloc`, `realloc`, compactacao na remocao e liberacao total). |
-| Andre Silva Carvalho | Operacoes CRUD, busca por matricula/nome com aritmetica de ponteiros e ordenacao por ponteiros para funcoes. |
-| Breno Pimentel Cardoso | Persistencia em arquivo binario (`gravar_registro`, `ler_registro`, `fseek`/`ftell`) e geracao do relatorio em `.txt`. |
-| Luis Eduardo dos Santos Brandao | Integracao do codigo-fonte em arquivo unico, testes automatizados com Valgrind, capturas de tela e documentacao (`README.md`). |
+| André Gomes Costa | Modelagem da estrutura de dados (`Funcionario`), regra de negócio (INSS, IRRF e salário líquido) e validações de entrada. |
+| André Gustavo Santos Pinho | Gerenciamento dinâmico de memória (`calloc`, `realloc`, compactação na remoção e liberação total). |
+| André Silva Carvalho | Operações CRUD, busca por matrícula/nome com aritmética de ponteiros e ordenação por ponteiros para funções. |
+| Breno Pimentel Cardoso | Persistência em arquivo binário (`gravar_registro`, `ler_registro`, `fseek`/`ftell`) e geração do relatório em `.txt`. |
+| Luís Eduardo dos Santos Brandão | Integração do código-fonte em arquivo único, testes automatizados com Valgrind, capturas de tela e documentação (`README.md`). |
 
-## Descricao
+## Descrição
 
-Sistema de cadastro de funcionarios com menu em texto, escrito em C em um unico arquivo (`src/main.c`).
-Os registros ficam em um vetor alocado dinamicamente, sao gravados em arquivo binario e podem ser
-recuperados em execucoes seguintes. O programa tambem gera um relatorio em texto com os totais da folha.
+Sistema de cadastro de funcionários com menu em texto, escrito em C em um único arquivo (`src/main.c`).
+Os registros ficam em um vetor alocado dinamicamente, são gravados em arquivo binário e podem ser
+recuperados em execuções seguintes. O programa também gera um relatório em texto com os totais da folha.
 
 Funcionalidades:
 
-- Cadastro com validacao (matricula unica e positiva, textos obrigatorios, valores nao negativos).
+- Cadastro com validação (matrícula única e positiva, textos obrigatórios, valores não negativos).
 - Listagem em tabela.
-- Busca por matricula e por trecho do nome (sem diferenciar maiusculas de minusculas).
-- Edicao e remocao de registros.
-- Ordenacao por nome ou por maior salario liquido.
-- Consulta de um registro direto no arquivo binario, sem carregar todos os dados em memoria.
-- Relatorio em `.txt` com listagem e totais.
+- Busca por matrícula e por trecho do nome (sem diferenciar maiúsculas de minúsculas).
+- Edição e remoção de registros.
+- Ordenação por nome ou por maior salário líquido.
+- Consulta de um registro direto no arquivo binário, sem carregar todos os dados em memória.
+- Relatório em `.txt` com listagem e totais.
 
 ## Como compilar
 
@@ -45,54 +45,54 @@ gcc -Wall -Wextra -o programa main.c
 
 Menu:
 
-| Opcao | Acao |
+| Opção | Ação |
 |---|---|
-| 1 | Cadastrar funcionario |
-| 2 | Listar funcionarios |
-| 3 | Buscar funcionario (matricula ou trecho do nome) |
-| 4 | Editar funcionario |
-| 5 | Remover funcionario |
-| 6 | Ordenar registros (nome ou maior salario liquido) |
-| 7 | Consultar registro no arquivo binario (por matricula) |
-| 8 | Gerar relatorio em `.txt` |
+| 1 | Cadastrar funcionário |
+| 2 | Listar funcionários |
+| 3 | Buscar funcionário (matrícula ou trecho do nome) |
+| 4 | Editar funcionário |
+| 5 | Remover funcionário |
+| 6 | Ordenar registros (nome ou maior salário líquido) |
+| 7 | Consultar registro no arquivo binário (por matrícula) |
+| 8 | Gerar relatório em `.txt` |
 | 9 | Salvar dados agora |
 | 0 | Salvar e sair |
 
 Valores em reais devem ser digitados com ponto decimal (exemplo: `2500.50`).
 
-## Regra de negocio: calculo do salario liquido
+## Regra de negócio: cálculo do salário líquido
 
-Os parametros abaixo sao simplificados, adotados para fins academicos, e estao definidos como
-constantes no inicio do `main.c`.
+Os parâmetros abaixo são simplificados, adotados para fins acadêmicos, e estão definidos como
+constantes no início do `main.c`.
 
-| Parametro | Valor |
+| Parâmetro | Valor |
 |---|---|
-| Vale-alimentacao (para todos os funcionarios) | R$ 450,00 |
-| INSS | 8% sobre o salario-base |
-| IRRF | 15% sobre a parte do salario-base que ultrapassa R$ 3.000,00 |
-| Salario liquido minimo | R$ 0,00 |
+| Vale-alimentação (para todos os funcionários) | R$ 450,00 |
+| INSS | 8% sobre o salário-base |
+| IRRF | 15% sobre a parte do salário-base que ultrapassa R$ 3.000,00 |
+| Salário líquido mínimo | R$ 0,00 |
 
 ```text
 liquido = salario_base + (beneficios + vale) - (descontos + INSS + IRRF)
 ```
 
-Os campos "beneficios" e "descontos" informados no cadastro sao valores adicionais, somados ao vale,
+Os campos "benefícios" e "descontos" informados no cadastro são valores adicionais, somados ao vale,
 ao INSS e ao IRRF.
 
-Limites de entrada: matricula de 1 a 99999999; valores financeiros ate R$ 10.000.000,00
-(`MAX_VALOR_FINANCEIRO` no codigo).
+Limites de entrada: matrícula de 1 a 99999999; valores financeiros até R$ 10.000.000,00
+(`MAX_VALOR_FINANCEIRO` no código).
 
 ## Estrutura de dados
 
-A entidade principal e `Funcionario`, com matricula, nome, cargo, departamento, salario-base,
-beneficios, descontos, salario liquido e `char *observacoes`. As observacoes sao alocadas
+A entidade principal é `Funcionario`, com matrícula, nome, cargo, departamento, salário-base,
+benefícios, descontos, salário líquido e `char *observacoes`. As observações são alocadas
 dinamicamente e podem ter qualquer tamanho.
 
-O vetor de funcionarios comeca com capacidade 2 e dobra de tamanho com `realloc` quando enche. A
-quantidade de registros e a capacidade sao controladas separadamente. Na remocao, os registros
-seguintes sao deslocados para manter o vetor compacto.
+O vetor de funcionários começa com capacidade 2 e dobra de tamanho com `realloc` quando enche. A
+quantidade de registros e a capacidade são controladas separadamente. Na remoção, os registros
+seguintes são deslocados para manter o vetor compacto.
 
-## Formato do arquivo binario (`folha_salarios.dat`)
+## Formato do arquivo binário (`folha_salarios.dat`)
 
 ```text
 [quantidade de registros: size_t]
@@ -104,15 +104,15 @@ Para cada registro:
   texto das observacoes (sem o '\0')
 ```
 
-O endereco do ponteiro `observacoes` nunca e gravado. Na leitura, o programa reserva memoria,
-le os caracteres e acrescenta o `'\0'`. Como o texto tem tamanho variavel, a consulta direta (opcao 7)
-le a matricula de cada registro e pula o restante com `fseek`, usando `ftell` para informar o offset.
+O endereço do ponteiro `observacoes` nunca é gravado. Na leitura, o programa reserva memória,
+lê os caracteres e acrescenta o `'\0'`. Como o texto tem tamanho variável, a consulta direta (opção 7)
+lê a matrícula de cada registro e pula o restante com `fseek`, usando `ftell` para informar o offset.
 
-A gravacao e feita em `folha_salarios.tmp` e renomeada ao final, para nao perder o arquivo anterior
+A gravação é feita em `folha_salarios.tmp` e renomeada ao final, para não perder o arquivo anterior
 se algo falhar. O arquivo de exemplo foi gerado no Codespaces (Linux, 64 bits); o formato depende
 do tamanho de `size_t` da plataforma.
 
-## Analise de memoria
+## Análise de memória
 
 Executado com Valgrind por meio do script `src/executar_testes.sh`:
 
@@ -120,11 +120,11 @@ Executado com Valgrind por meio do script `src/executar_testes.sh`:
 valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./programa < entrada_teste.txt
 ```
 
-Cenarios testados: cadastro com expansao do vetor, duplicidade, entradas invalidas, busca, edicao,
-ordenacao, salvamento, consulta direta, relatorio, remocao, segunda execucao carregando o `.dat` e
+Cenários testados: cadastro com expansão do vetor, duplicidade, entradas inválidas, busca, edição,
+ordenação, salvamento, consulta direta, relatório, remoção, segunda execução carregando o `.dat` e
 fim da entrada no meio de um cadastro.
 
-Resultado obtido nos tres cenarios:
+Resultado obtido nos três cenários:
 
 ```text
 === RESUMO DO VALGRIND ===
@@ -143,7 +143,7 @@ Resultado obtido nos tres cenarios:
 
 ## Capturas de tela
 
-Compilacao sem avisos:
+Compilação sem avisos:
 
 ![Compilacao](prints/compilacao.png)
 
@@ -159,18 +159,18 @@ Funcionamento:
 
 ## Estrutura do repositorio
 
-- `src/main.c`: codigo-fonte completo em arquivo unico.
-- `src/entrada_teste.txt`: sequencia de entradas usada nos testes automatizados.
+- `src/main.c`: código-fonte completo em arquivo único.
+- `src/entrada_teste.txt`: sequência de entradas usada nos testes automatizados.
 - `src/executar_testes.sh`: script que compila e executa os testes com Valgrind.
 - `src/log_valgrind_execucao*.txt`: logs completos gerados pelo Valgrind.
-- `exemplos/folha_salarios.dat`: arquivo binario de exemplo gerado pelo programa.
-- `exemplos/relatorio_folha.txt`: relatorio em texto gerado pela opcao 8.
-- `prints/`: capturas de tela da compilacao, execucao e analise de memoria.
+- `exemplos/folha_salarios.dat`: arquivo binário de exemplo gerado pelo programa.
+- `exemplos/relatorio_folha.txt`: relatório em texto gerado pela opção 8.
+- `prints/`: capturas de tela da compilação, execução e análise de memória.
 
-## Limitacoes conhecidas
+## Limitações conhecidas
 
-- Nomes com acento podem desalinhar a tabela e a ordenacao, que trabalham por byte.
-- O calculo de INSS e IRRF e simplificado e nao segue as faixas reais.
-- Os valores financeiros usam `float`; perto do limite maximo, os centavos perdem precisao.
-- Se o arquivo `.dat` estiver corrompido, a gravacao automatica ao sair e ignorada para preservar o
-  arquivo original; a opcao 9 grava mesmo assim os dados que estiverem em memoria.
+- Nomes com acento podem desalinhar a tabela e a ordenação, que trabalham por byte.
+- O cálculo de INSS e IRRF é simplificado e não segue as faixas reais.
+- Os valores financeiros usam `float`; perto do limite máximo, os centavos perdem precisao.
+- Se o arquivo `.dat` estiver corrompido, a gravação automática ao sair é ignorada para preservar o
+  arquivo original; a opção 9 grava mesmo assim os dados que estiverem em memória.
